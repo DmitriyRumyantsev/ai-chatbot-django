@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat | Учебный чат-бот</title>
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <span class="eyebrow"><span class="dot"></span> DJANGO · HUGGING FACE</span>
+      <h1>AI Chat<span>.</span></h1>
+      <p>Задайте вопрос искусственному интеллекту. Ответ сохранится в истории чата.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="question-title">
+      <h2 id="question-title">Новый вопрос</h2>
+      <form method="post" action="{% url 'chat' %}">
+        {% csrf_token %}
+        {{ form.user_text.label_tag }}
+        {{ form.user_text }}
+        {% for field_error in form.user_text.errors %}
+          <p class="error" role="alert">{{ field_error }}</p>
+        {% endfor %}
+        <div class="form-bottom">
+          <small>До 4000 символов · Запрос может расходовать кредиты Hugging Face</small>
+          <button type="submit">Отправить <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="answer-title">
+      <h2 id="answer-title">Последний ответ</h2>
+      {% if last_message %}
+        <p class="caption">Вопрос: {{ last_message.user_text }}</p>
+        <div class="answer">{{ last_message.ai_text }}</div>
+      {% else %}
+        <p class="muted">Успешных ответов пока нет.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="history-title">
+      <h2 id="history-title">История <span class="badge">{{ history|length }} / 10</span></h2>
+      {% for message in history %}
+        <article class="message">
+          <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"d.m.Y H:i" }}</time>
+          <p><strong>Вы:</strong> {{ message.user_text }}</p>
+          <div class="answer"><strong>ИИ:</strong> {{ message.ai_text }}</div>
+        </article>
+      {% empty %}
+        <p class="muted">История пуста. Отправьте первый вопрос.</p>
+      {% endfor %}
+    </section>
+    <footer>Учебный проект · Django & SQLite · Hugging Face Inference Providers</footer>
+  </main>
+</body>
+</html>

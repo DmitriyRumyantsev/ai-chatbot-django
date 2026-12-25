@@ -1,0 +1,32 @@
+:root {
+    color-scheme: dark;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #101218;
+    color: #e7eaf0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.layout { max-width: 860px; padding: 48px 24px 24px; margin: auto; }
+header { margin-bottom: 32px; }
+.eyebrow { color: #a4afbd; font-size: .75rem; letter-spacing: .12em; font-weight: 700; }
+.dot { display: inline-block; border-radius: 50%; width: .55rem; height: .55rem; background: #a5e77b; margin-right: .4rem; }
+h1 { margin: 12px 0; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.05; }
+h1 span { color: #a5e77b; }
+header p, .muted, .caption, small, time, footer { color: #a4afbd; }
+.panel { background: #1b1f29; border: 1px solid #343b48; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+h2 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; margin: 0 0 1rem; }
+label { display: block; margin-bottom: .5rem; }
+textarea { display: block; width: 100%; padding: 14px; background: #11141b; color: #e7eaf0; border: 1px solid #465063; border-radius: 10px; font: inherit; resize: vertical; }
+textarea:focus { outline: 2px solid #a5e77b; outline-offset: 2px; }
+.form-bottom { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+button { border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; background: #a5e77b; color: #111810; }
+button:hover { background: #c4f6a7; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.error { border-radius: 10px; padding: 12px; background: #502a30; color: #ffd1d5; }
+.answer, .message p, .caption { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.answer { border-left: 3px solid #a5e77b; padding-left: 12px; }
+.message { padding: 16px 0; border-top: 1px solid #343b48; }
+.message time { font-size: .8rem; }
+.badge { padding: 4px 8px; border-radius: 6px; background: #303746; color: #d6e0ea; font-size: .75rem; }
+footer { font-size: .8rem; margin-top: 24px; }
+@media (max-width: 480px) { .layout { padding: 32px 12px 18px; } .panel { padding: 18px; } }
