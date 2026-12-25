@@ -1,0 +1,35 @@
+ПЕРЕХОД НА HUGGING FACE (для уже установленной версии)
+
+1. Остановите Django-сервер (Ctrl+C в терминале).
+2. Распакуйте этот архив прямо в папку существующего проекта,
+   где находится manage.py, с заменой совпадающих файлов.
+   В архиве нет .env, .venv и db.sqlite3, поэтому они сохранятся.
+3. Откройте существующий .env в редакторе и удалите две строки
+   OPENROUTER_API_KEY и OPENROUTER_MODEL. Вместо них добавьте:
+
+   HF_TOKEN=ВАШ_ТОКЕН
+   HF_MODEL=deepseek-ai/DeepSeek-V4.1-Flash
+
+   Остальные существующие переменные Django оставьте как есть.
+   Токен создаётся на https://huggingface.co/settings/tokens
+   (Fine-grained, разрешение Make calls to Inference Providers).
+   Не отправляйте токен в чат и не сохраняйте его в публичных файлах.
+
+4. Существующее виртуальное окружение и база данных подходят.
+   Новые зависимости и миграции не требуется устанавливать.
+   В PowerShell выполните из папки проекта:
+
+   .\.venv\Scripts\python.exe manage.py check
+   .\.venv\Scripts\python.exe manage.py test
+   .\.venv\Scripts\python.exe manage.py runserver
+
+5. Откройте http://127.0.0.1:8000/chat/
+
+ВАЖНО: Hugging Face Inference Providers может расходовать кредиты.
+У бесплатных аккаунтов нет включённых ежемесячных кредитов по
+актуальным тарифам. Проверьте стоимость и баланс:
+https://huggingface.co/settings/inference-providers
+https://huggingface.co/docs/inference-providers/main/en/pricing
+
+Автотесты не делают платных сетевых запросов, реальную модель можно
+проверить после настройки токена и проверки условий аккаунта.
